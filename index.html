@@ -1,0 +1,767 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>霍津絲 ForIdeaTech | FUKUHARA 針織機技術</title>
+    <!-- 引入 Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;700&display=swap" rel="stylesheet">
+    <!-- 引入 FontAwesome 圖標 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --primary-color: #003366; /* 深藍色，代表專業與科技 */
+            --accent-color: #c5a059; /* 金色，代表高品質與尊榮 */
+            --text-light: #f4f4f4;
+            --text-dark: #333;
+            --bg-light: #f9f9f9;
+            --transition: all 0.4s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Noto Sans TC', sans-serif;
+            overflow-x: hidden;
+            background-color: var(--text-dark);
+            color: var(--text-dark);
+        }
+
+        /* 滾動容器設定 */
+        .scroll-container {
+            height: 100vh;
+            overflow-y: scroll;
+            scroll-snap-type: y mandatory;
+            scroll-behavior: smooth;
+        }
+
+        /* 每一頁的通用設定 */
+        section {
+            height: 100vh;
+            width: 100%;
+            scroll-snap-align: start;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            padding: 2rem;
+            overflow: hidden;
+        }
+
+        /* 動畫類別 */
+        .fade-in-up {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+        }
+        
+        .visible .fade-in-up {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* 導航點 */
+        .nav-dots {
+            position: fixed;
+            right: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            z-index: 100;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .dot {
+            width: 12px;
+            height: 12px;
+            background: rgba(255,255,255,0.3);
+            border-radius: 50%;
+            cursor: pointer;
+            border: 1px solid var(--primary-color);
+        }
+
+        .dot.active {
+            background: var(--accent-color);
+            transform: scale(1.2);
+        }
+
+        /* --- Page 1: 封面 --- */
+        #cover {
+            background: linear-gradient(rgba(0, 30, 60, 0.7), rgba(0, 30, 60, 0.7)), 
+                        url('https://images.unsplash.com/photo-1598532163257-ae3c6b2524b6?ixlib=rb-1.2.1&auto=format&fit=crop&w=1950&q=80'); /* 示意背景圖 */
+            background-size: cover;
+            background-position: center;
+            color: var(--text-light);
+            text-align: center;
+        }
+
+        #cover h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+
+        #cover h2 {
+            font-size: 1.5rem;
+            font-weight: 300;
+            color: var(--accent-color);
+            margin-bottom: 2rem;
+            letter-spacing: 2px;
+        }
+
+        .year-tag {
+            background: var(--accent-color);
+            color: #000;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-weight: bold;
+            margin-top: 20px;
+        }
+
+        /* --- Page 2: 產品線 --- */
+        #product-line {
+            background-color: var(--bg-light);
+        }
+        
+        .card-container {
+            display: flex;
+            gap: 2rem;
+            width: 100%;
+            max-width: 1200px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .product-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+            flex: 1;
+            min-width: 300px;
+            text-align: center;
+            border-top: 4px solid var(--primary-color);
+            transition: var(--transition);
+        }
+
+        .product-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+        }
+
+        .product-card i {
+            font-size: 3rem;
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+        }
+
+        .product-card h3 {
+            margin-bottom: 1rem;
+            color: var(--primary-color);
+        }
+
+        .product-card ul {
+            list-style: none;
+            text-align: left;
+            padding-left: 1rem;
+        }
+        
+        .product-card li::before {
+            content: "•";
+            color: var(--accent-color);
+            font-weight: bold;
+            display: inline-block; 
+            width: 1em;
+        }
+
+        /* --- Page 3: 主力機型 --- */
+        #featured-model {
+            background: white;
+            display: flex;
+            flex-direction: row; /* Desktop row */
+            padding: 0;
+        }
+
+        .split-layout {
+            display: flex;
+            width: 100%;
+            height: 100%;
+        }
+
+        .model-image {
+            flex: 1;
+            background: url('https://placehold.co/800x800/EEE/31343C?text=M2XC-S3.2PL+Machine+Image') no-repeat center center;
+            background-size: cover;
+            position: relative;
+        }
+
+        .model-info {
+            flex: 1;
+            padding: 4rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            background-color: #f4f7f6;
+        }
+
+        .specs-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .spec-box h4 {
+            color: var(--primary-color);
+            border-bottom: 2px solid var(--accent-color);
+            padding-bottom: 0.5rem;
+            margin-bottom: 1rem;
+        }
+
+        /* --- Page 4: 優勢 --- */
+        #advantages {
+            background-color: var(--primary-color);
+            color: white;
+        }
+
+        .grid-2x2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            max-width: 1000px;
+            width: 100%;
+        }
+
+        .adv-item {
+            background: rgba(255,255,255,0.1);
+            padding: 2rem;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+            backdrop-filter: blur(5px);
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .adv-item i {
+            font-size: 2.5rem;
+            color: var(--accent-color);
+        }
+
+        /* --- Page 5: 服務 --- */
+        #services {
+            background-color: white;
+        }
+        
+        .service-steps {
+            display: flex;
+            justify-content: space-between;
+            width: 100%;
+            max-width: 1200px;
+            margin-top: 3rem;
+            position: relative;
+        }
+        
+        /* 連接線 */
+        .service-steps::before {
+            content: '';
+            position: absolute;
+            top: 40px;
+            left: 50px;
+            right: 50px;
+            height: 2px;
+            background: #ddd;
+            z-index: 0;
+        }
+
+        .step-card {
+            background: white;
+            z-index: 1;
+            text-align: center;
+            width: 22%;
+            padding: 1rem;
+        }
+
+        .icon-circle {
+            width: 80px;
+            height: 80px;
+            background: var(--primary-color);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            margin: 0 auto 1.5rem auto;
+            border: 4px solid white;
+            box-shadow: 0 0 0 2px var(--accent-color);
+        }
+
+        /* --- Page 6: 價值金字塔 --- */
+        #value-analysis {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+        }
+
+        .pyramid-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+            margin-top: 2rem;
+        }
+
+        .pyramid-level {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            color: white;
+            padding: 1.5rem;
+            text-align: center;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            transition: transform 0.3s;
+        }
+        
+        .pyramid-level:hover {
+            transform: scale(1.05);
+        }
+
+        .level-1 { /* Top */
+            width: 300px;
+            background: var(--accent-color);
+            border-radius: 10px 10px 0 0;
+            z-index: 3;
+        }
+        .level-2 { /* Middle */
+            width: 500px;
+            background: #4a6fa5;
+            z-index: 2;
+        }
+        .level-3 { /* Bottom */
+            width: 700px;
+            background: var(--primary-color);
+            border-radius: 0 0 10px 10px;
+            z-index: 1;
+        }
+
+        /* --- Page 7: 織針升級 --- */
+        #needles {
+            background-color: #222;
+            color: white;
+        }
+
+        .needle-layout {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            align-items: center;
+            max-width: 1200px;
+            width: 100%;
+        }
+
+        .needle-img-container {
+            text-align: center;
+        }
+
+        .needle-img-container img {
+            max-height: 400px;
+            filter: drop-shadow(0 0 10px rgba(255,255,255,0.2));
+        }
+
+        .needle-features-left, .needle-features-right {
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+        }
+        
+        .needle-features-left { text-align: right; }
+        .needle-features-right { text-align: left; }
+
+        .feature-box h4 { color: var(--accent-color); margin-bottom: 0.5rem; }
+
+        /* --- Page 8: 結語 --- */
+        #cta {
+            background: url('https://images.unsplash.com/photo-1497366216548-37526070297c?ixlib=rb-1.2.1&auto=format&fit=crop&w=1950&q=80') no-repeat center center;
+            background-size: cover;
+            position: relative;
+        }
+        
+        #cta::after {
+            content: '';
+            position: absolute;
+            top:0; left:0; width:100%; height:100%;
+            background: rgba(255,255,255,0.85);
+            z-index: 0;
+        }
+
+        .cta-content {
+            position: relative;
+            z-index: 1;
+            text-align: center;
+            max-width: 800px;
+        }
+
+        .formula {
+            font-size: 2rem;
+            color: var(--primary-color);
+            font-weight: bold;
+            margin: 2rem 0;
+            padding: 1rem;
+            border: 2px dashed var(--primary-color);
+            display: inline-block;
+        }
+
+        /* --- Page 9: 封底 --- */
+        #contact {
+            background-color: var(--primary-color);
+            color: white;
+            text-align: center;
+        }
+
+        .contact-box {
+            background: rgba(255,255,255,0.1);
+            padding: 3rem;
+            border-radius: 15px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.2);
+            margin-top: 2rem;
+        }
+
+        .contact-info p {
+            margin: 1rem 0;
+            font-size: 1.2rem;
+        }
+
+        .btn-line {
+            display: inline-block;
+            background-color: #06C755;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: bold;
+            margin-top: 1rem;
+        }
+
+        /* RWD 調整 */
+        @media (max-width: 768px) {
+            #cover h1 { font-size: 2.2rem; }
+            .split-layout { flex-direction: column; }
+            .model-image { min-height: 300px; }
+            .model-info { padding: 2rem; }
+            .grid-2x2 { grid-template-columns: 1fr; }
+            .service-steps { flex-direction: column; align-items: center; gap: 2rem; }
+            .service-steps::before { display: none; }
+            .step-card { width: 80%; }
+            .level-1, .level-2, .level-3 { width: 90%; }
+            .needle-layout { grid-template-columns: 1fr; gap: 2rem; }
+            .needle-features-left { text-align: center; }
+            .needle-features-right { text-align: center; order: 3; }
+            .needle-img-container { order: 2; }
+            .nav-dots { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 導航點 -->
+    <div class="nav-dots">
+        <div class="dot active" onclick="scrollToSection(0)"></div>
+        <div class="dot" onclick="scrollToSection(1)"></div>
+        <div class="dot" onclick="scrollToSection(2)"></div>
+        <div class="dot" onclick="scrollToSection(3)"></div>
+        <div class="dot" onclick="scrollToSection(4)"></div>
+        <div class="dot" onclick="scrollToSection(5)"></div>
+        <div class="dot" onclick="scrollToSection(6)"></div>
+        <div class="dot" onclick="scrollToSection(7)"></div>
+        <div class="dot" onclick="scrollToSection(8)"></div>
+    </div>
+
+    <div class="scroll-container" id="mainContainer">
+        
+        <!-- P1: 封面 -->
+        <section id="cover">
+            <div class="fade-in-up">
+                <h3>FUKUHARA 針織機技術與服務優勢</h3>
+                <h1>日本原廠授權代理<br>您的長期合作夥伴</h1>
+                <h2 style="margin-top:20px;">霍津絲 ForIdeaTech Corp.</h2>
+                <div class="year-tag">2025 年度計畫</div>
+            </div>
+        </section>
+
+        <!-- P2: 產品線 -->
+        <section id="product-line">
+            <h2 class="fade-in-up" style="margin-bottom: 2rem; font-size: 2.5rem; color: var(--primary-color);">全面針織解決方案</h2>
+            <div class="card-container fade-in-up">
+                <div class="product-card">
+                    <i class="fa-solid fa-shirt"></i>
+                    <h3>單面針織機</h3>
+                    <p style="color: #666; margin-bottom: 10px;">7G – 60G</p>
+                    <ul>
+                        <li>軌道式 / 變色</li>
+                        <li>三線絨 / 毛圈</li>
+                        <li>小緹花 / 直條</li>
+                    </ul>
+                </div>
+                <div class="product-card">
+                    <i class="fa-solid fa-layer-group"></i>
+                    <h3>雙面針織機</h3>
+                    <p style="color: #666; margin-bottom: 10px;">6G – 50G</p>
+                    <ul>
+                        <li>軌道式 / 變色</li>
+                        <li>小提花</li>
+                        <li>倍數針距</li>
+                    </ul>
+                </div>
+                <div class="product-card">
+                    <i class="fa-solid fa-microchip"></i>
+                    <h3>電腦提花機</h3>
+                    <p style="color: #666; margin-bottom: 10px;">12G – 50G</p>
+                    <ul>
+                        <li>單/雙面皆備</li>
+                        <li>變色 / 移圈</li>
+                        <li>起底全自動</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- P3: 主力機型 -->
+        <section id="featured-model">
+            <div class="split-layout">
+                <div class="model-image">
+                    <!-- 背景圖由CSS設定 -->
+                </div>
+                <div class="model-info fade-in-up">
+                    <h5 style="color: var(--accent-color); letter-spacing: 2px;">FLAGSHIP MODEL</h5>
+                    <h2 style="font-size: 2.5rem; margin-bottom: 1rem; color: var(--primary-color);">M2XC-S3.2PL</h2>
+                    
+                    <div class="specs-grid">
+                        <div class="spec-box left">
+                            <h4><i class="fa-solid fa-gear"></i> 核心規格</h4>
+                            <p><strong>針筒:</strong> 26" / 30" / 34"</p>
+                            <p><strong>針距:</strong> 16G ~ 28G</p>
+                            <p><strong>送紗:</strong> MPF20 (每口2組)</p>
+                            <p><strong>系統:</strong> FCP-60 彩色觸控</p>
+                        </div>
+                        <div class="spec-box right">
+                            <h4><i class="fa-solid fa-star"></i> 核心特點</h4>
+                            <p>高速密閉式軌道</p>
+                            <p>新型輕量化機架，運轉穩定</p>
+                            <p>電子控制，織物潛力高</p>
+                            <p>標準: 正包毛圈 / 選配: 反包、彈性紗</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- P4: 產品優勢 -->
+        <section id="advantages">
+            <h2 class="fade-in-up" style="margin-bottom: 3rem; font-size: 2.5rem;">為什麼選擇 FUKUHARA？</h2>
+            <div class="grid-2x2 fade-in-up">
+                <div class="adv-item">
+                    <i class="fa-solid fa-hand-holding-dollar"></i>
+                    <div>
+                        <h3>價格穩定</h3>
+                        <p>日幣報價近十年幾乎未調漲，匯率優勢明顯。</p>
+                    </div>
+                </div>
+                <div class="adv-item">
+                    <i class="fa-solid fa-gift"></i>
+                    <div>
+                        <h3>購機附加價值</h3>
+                        <p>爭取附贈備品與套件，有效降低初期成本。</p>
+                    </div>
+                </div>
+                <div class="adv-item">
+                    <i class="fa-solid fa-screwdriver-wrench"></i>
+                    <div>
+                        <h3>長期服務承諾</h3>
+                        <p>業界口碑認證，近30年機台仍在維修服務中。</p>
+                    </div>
+                </div>
+                <div class="adv-item">
+                    <i class="fa-solid fa-comments"></i>
+                    <div>
+                        <h3>直接技術支援</h3>
+                        <p>日本原廠技術支援，協助達成產品差異化應用。</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- P5: 服務內容 -->
+        <section id="services">
+            <h2 class="fade-in-up" style="margin-bottom: 1rem; font-size: 2.5rem; color: var(--primary-color);">不只是賣機器，更是長期夥伴</h2>
+            <p class="fade-in-up" style="color: #666; margin-bottom: 2rem;">End-to-End Service</p>
+            
+            <div class="service-steps fade-in-up">
+                <div class="step-card">
+                    <div class="icon-circle"><i class="fa-solid fa-truck-ramp-box"></i></div>
+                    <h3>新機安裝</h3>
+                    <p>高精度調整<br>仔細檢查試車</p>
+                </div>
+                <div class="step-card">
+                    <div class="icon-circle"><i class="fa-solid fa-chalkboard-user"></i></div>
+                    <h3>教育訓練</h3>
+                    <p>專業人員指導<br>團隊快速上手</p>
+                </div>
+                <div class="step-card">
+                    <div class="icon-circle"><i class="fa-solid fa-rotate"></i></div>
+                    <h3>舊機改良</h3>
+                    <p>原廠授權套件<br>現場更換升級</p>
+                </div>
+                <div class="step-card">
+                    <div class="icon-circle"><i class="fa-solid fa-triangle-exclamation"></i></div>
+                    <h3>故障排除</h3>
+                    <p>優先處理<br>原廠技術後援</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- P6: 投資價值 -->
+        <section id="value-analysis">
+            <h2 class="fade-in-up" style="margin-bottom: 2rem; font-size: 2.5rem; color: var(--primary-color);">智慧投資，極致性價比</h2>
+            
+            <div class="pyramid-container fade-in-up">
+                <div class="pyramid-level level-1">
+                    <h3><i class="fa-solid fa-gem"></i> 隱形價值高</h3>
+                    <p>機台保值性高、單位產出效率業界頂尖</p>
+                </div>
+                <div class="pyramid-level level-2">
+                    <h3><i class="fa-solid fa-chart-line"></i> 運營維護成本低</h3>
+                    <p>品質一致、運轉穩定、耐用性高，減少停機損失</p>
+                </div>
+                <div class="pyramid-level level-3">
+                    <h3><i class="fa-solid fa-wallet"></i> 購置成本合理</h3>
+                    <p>日幣匯率優勢，爭取備品省時省錢</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- P7: 織針升級 -->
+        <section id="needles">
+            <h2 class="fade-in-up" style="margin-bottom: 2rem; font-size: 2.5rem;">高品質織針，升級不限機台</h2>
+            <div class="needle-layout fade-in-up">
+                <div class="needle-features-left">
+                    <div class="feature-box">
+                        <h4>日本製造</h4>
+                        <p>自有針廠，品質與精度完全掌握</p>
+                    </div>
+                    <div class="feature-box">
+                        <h4>廣泛相容</h4>
+                        <p>對應多數圓編機品牌，不限FUKUHARA</p>
+                    </div>
+                </div>
+                
+                <div class="needle-img-container">
+                    <!-- 使用 FontAwesome 圖示代替真實圖片 -->
+                    <i class="fa-solid fa-i-cursor" style="font-size: 200px; color: #ccc;"></i>
+                </div>
+
+                <div class="needle-features-right">
+                    <div class="feature-box">
+                        <h4>規格齊全</h4>
+                        <p>尺寸齊全，價格合理，滿足多樣需求</p>
+                    </div>
+                    <div class="feature-box">
+                        <h4>客製化服務</h4>
+                        <p>可洽談開發專用針型，打造獨特布料</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- P8: 結語 -->
+        <section id="cta">
+            <div class="cta-content fade-in-up">
+                <h2 style="font-size: 2.8rem; color: var(--primary-color); margin-bottom: 1rem;">共創雙贏方案</h2>
+                <div class="formula">機台 × 織針 × 服務 = 最適解決方案</div>
+                <p style="font-size: 1.2rem; color: #444; margin-bottom: 20px;">
+                    選擇我們，不等於否定既有設備，而是將產線效能拉到更高。<br>
+                    如暫時不換機，也可嘗試使用 FUKUHARA 原廠織針提升品質。
+                </p>
+                <div style="margin-top: 30px;">
+                    <button onclick="scrollToSection(8)" style="padding: 15px 40px; font-size: 1.2rem; background: var(--primary-color); color: white; border: none; border-radius: 5px; cursor: pointer; transition: 0.3s;">
+                        聯絡我們
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- P9: 封底 -->
+        <section id="contact">
+            <div class="fade-in-up">
+                <h1 style="font-size: 3rem; margin-bottom: 1rem;">感謝您的聆聽</h1>
+                <div class="contact-box">
+                    <h2 style="margin-bottom: 1rem;">霍津絲 ForIdeaTech Corp.</h2>
+                    <p style="color: var(--accent-color);">FUKUHARA 日本原廠授權代理</p>
+                    
+                    <div class="contact-info" style="margin-top: 2rem; border-top: 1px solid rgba(255,255,255,0.3); padding-top: 2rem;">
+                        <p><i class="fa-solid fa-phone"></i> +886-2-XXXX-XXXX</p>
+                        <p><i class="fa-solid fa-envelope"></i> sales@forideatech.com</p>
+                        <p><i class="fa-solid fa-location-dot"></i> [公司地址]</p>
+                        
+                        <a href="#" class="btn-line"><i class="fa-brands fa-line"></i> 加入官方 LINE</a>
+                    </div>
+                </div>
+            </div>
+            <footer style="position: absolute; bottom: 10px; font-size: 0.8rem; opacity: 0.6;">
+                &copy; 2025 ForIdeaTech Corp. All Rights Reserved.
+            </footer>
+        </section>
+
+    </div>
+
+    <script>
+        // Intersection Observer 用於觸發動畫
+        const observerOptions = {
+            root: null,
+            rootMargin: '0px',
+            threshold: 0.3
+        };
+
+        const observer = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    // 更新導航點
+                    updateNavDots(entry.target.id);
+                }
+            });
+        }, observerOptions);
+
+        // 觀察所有 section
+        document.querySelectorAll('section').forEach(section => {
+            observer.observe(section);
+        });
+
+        // 更新導航點邏輯
+        function updateNavDots(sectionId) {
+            const sections = document.querySelectorAll('section');
+            const dots = document.querySelectorAll('.dot');
+            
+            let index = 0;
+            sections.forEach((sec, i) => {
+                if(sec.id === sectionId) index = i;
+            });
+
+            dots.forEach(dot => dot.classList.remove('active'));
+            dots[index].classList.add('active');
+        }
+
+        // 點擊導航點滾動
+        function scrollToSection(index) {
+            const sections = document.querySelectorAll('section');
+            sections[index].scrollIntoView({ behavior: 'smooth' });
+        }
+    </script>
+</body>
+</html>
